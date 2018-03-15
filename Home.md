@@ -51,7 +51,7 @@ A: connect 220 ohm resistor to ground.
 K: To ground.
 
 
-3). Write the code: link for Jump to the code: [ Code](https://github.com/Junqian1996/GPS-gy-gps6mv2-with-LCD)
+3). Write the code: link for Jump to the code: [Code](https://github.com/Junqian1996/gy-gps6mv2-with-LCD)
 
 
 # How does it work?
@@ -60,3 +60,19 @@ There is a default GPS library people can use, but this one is not easy to write
 # Some issues.
 
 As been noticed before, One of the issue is this GPS antenna does not receive good data in the room. The signal received in room is very unstable. And also, when running the program, it actually takes a while to receive the data and report to the Arduino.
+
+# Reference code: 
+
+SoftwareSerial ss(4, 3);
+void loop()
+{
+  while (ss.available() > 0)
+    gps.encode(ss.read);
+if (gps.location.isUpdated())
+  {
+    Serial.print("LAT="); Serial.print(gps.location.lat(), 6);
+    Serial.print("LNG="); Serial.println(gps.location.lng(), 6);
+  }
+} // end loop()
+
+
