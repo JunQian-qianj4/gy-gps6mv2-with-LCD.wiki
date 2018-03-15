@@ -64,15 +64,26 @@ As been noticed before, One of the issue is this GPS antenna does not receive go
 # Reference code: 
 
 SoftwareSerial ss(4, 3);
+
 void loop()
+
 {
+
   while (ss.available() > 0)
+
     gps.encode(ss.read);
+
 if (gps.location.isUpdated())
+
   {
+
     Serial.print("LAT="); Serial.print(gps.location.lat(), 6);
+
     Serial.print("LNG="); Serial.println(gps.location.lng(), 6);
+
   }
+
 } // end loop()
+
 
 
